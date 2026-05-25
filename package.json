@@ -1,0 +1,54 @@
+{
+  "name": "munafa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered personalized discount coupons for D2C, ecommerce & quick commerce — open source harness by Zyuga",
+  "homepage": "https://munafa.zyuga.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/krnbwj/munafa"
+  },
+  "bugs": {
+    "url": "https://github.com/krnbwj/munafa/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Zyuga <hello@zyuga.ai>",
+  "keywords": [
+    "munafa",
+    "discounts",
+    "coupons",
+    "ecommerce",
+    "shopify",
+    "ai-agent",
+    "personalization",
+    "oms",
+    "d2c",
+    "quick-commerce",
+    "zyuga"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "dev:landing": "pnpm --filter @munafa/landing dev",
+    "dev:dashboard": "pnpm --filter @munafa/dashboard dev",
+    "dev:agent": "pnpm --filter @munafa/agent dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "scaffold": "pnpm --filter @munafa/cli start",
+    "docs:gen": "node scripts/gen-docs-index.mjs",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3",
+    "@types/node": "^22.15.29",
+    "vitest": "^3.2.1",
+    "tsup": "^8.5.0"
+  }
+}
