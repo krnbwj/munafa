@@ -1,0 +1,19 @@
+{
+  "id": "abandon-winback",
+  "name": "Abandon Winback",
+  "trigger": "checkout_abandoned",
+  "steps": [
+    {
+      "id": "decide",
+      "type": "decide",
+      "params": {}
+    },
+    {
+      "id": "notify",
+      "type": "notify",
+      "params": {
+        "channel": "whatsapp"
+      }
+    }
+  ]
+}
