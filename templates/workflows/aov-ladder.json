@@ -1,0 +1,19 @@
+{
+  "id": "aov-ladder",
+  "name": "Aov Ladder",
+  "trigger": "add_to_cart",
+  "steps": [
+    {
+      "id": "decide",
+      "type": "decide",
+      "params": {}
+    },
+    {
+      "id": "notify",
+      "type": "notify",
+      "params": {
+        "channel": "whatsapp"
+      }
+    }
+  ]
+}
