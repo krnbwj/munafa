@@ -1,0 +1,10 @@
+{
+  "id": "abandon-cart-rescue",
+  "name": "Abandon Cart Rescue",
+  "version": "0.1.0",
+  "description": "Escalate urgency and channel when checkout is abandoned.",
+  "triggers": [
+    "add_to_cart",
+    "checkout_abandoned"
+  ]
+}
