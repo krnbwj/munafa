@@ -1,0 +1,10 @@
+{
+  "id": "aov-booster",
+  "name": "AOV Booster",
+  "version": "0.1.0",
+  "description": "Suggest slightly lower % if cart is near an AOV threshold to encourage add-ons.",
+  "triggers": [
+    "add_to_cart",
+    "checkout_abandoned"
+  ]
+}
