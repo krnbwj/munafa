@@ -1,0 +1,10 @@
+{
+  "id": "loyalty-tier",
+  "name": "Loyalty Tier",
+  "version": "0.1.0",
+  "description": "Map customer order count to loyalty boost percent.",
+  "triggers": [
+    "add_to_cart",
+    "checkout_abandoned"
+  ]
+}
