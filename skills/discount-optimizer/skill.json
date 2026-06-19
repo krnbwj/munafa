@@ -1,0 +1,10 @@
+{
+  "id": "discount-optimizer",
+  "name": "Discount Optimizer",
+  "version": "0.1.0",
+  "description": "Balance conversion lift against margin headroom.",
+  "triggers": [
+    "add_to_cart",
+    "checkout_abandoned"
+  ]
+}
