@@ -1,0 +1,10 @@
+{
+  "id": "shopify-cart",
+  "name": "Shopify Cart",
+  "version": "0.1.0",
+  "description": "Enrich events originating from Shopify with storefront hints.",
+  "triggers": [
+    "add_to_cart",
+    "checkout_abandoned"
+  ]
+}
