@@ -1,0 +1,14 @@
+:root {
+  --munafa-ink: #0c1f1a;
+  --munafa-forest: #1a4d3e;
+  --munafa-leaf: #2f6f5e;
+  --munafa-mint: #7bc4a8;
+  --munafa-foam: #e8f5ef;
+  --munafa-sand: #f3ebe0;
+  --munafa-coral: #e07a5f;
+  --munafa-gold: #c6a15b;
+  --munafa-paper: #f7f3ec;
+  --munafa-line: rgba(12, 31, 26, 0.12);
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+}
