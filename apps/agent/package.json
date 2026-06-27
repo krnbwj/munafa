@@ -1,0 +1,30 @@
+{
+  "name": "@munafa/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@munafa/core": "workspace:*",
+    "@munafa/config": "workspace:*",
+    "@munafa/harness": "workspace:*",
+    "@munafa/workflows": "workspace:*",
+    "@munafa/notifications": "workspace:*",
+    "@munafa/skills-runtime": "workspace:*",
+    "@munafa/llm": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.4",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.1",
+    "@types/node": "^22.15.29"
+  }
+}
