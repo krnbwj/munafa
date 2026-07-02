@@ -1,0 +1,10 @@
+{
+  "name": "@munafa/example-shopify-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@munafa/integrations": "workspace:*",
+    "@munafa/sdk": "workspace:*"
+  }
+}
