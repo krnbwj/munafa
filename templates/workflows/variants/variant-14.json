@@ -1,0 +1,21 @@
+{
+  "id": "variant-14",
+  "name": "Experiment 14",
+  "trigger": "checkout_abandoned",
+  "steps": [
+    {
+      "id": "decide",
+      "type": "decide",
+      "params": {
+        "experiment": 14
+      }
+    },
+    {
+      "id": "notify",
+      "type": "notify",
+      "params": {
+        "channel": "push"
+      }
+    }
+  ]
+}
