@@ -1,0 +1,21 @@
+{
+  "id": "variant-7",
+  "name": "Experiment 7",
+  "trigger": "add_to_cart",
+  "steps": [
+    {
+      "id": "decide",
+      "type": "decide",
+      "params": {
+        "experiment": 7
+      }
+    },
+    {
+      "id": "notify",
+      "type": "notify",
+      "params": {
+        "channel": "in_app"
+      }
+    }
+  ]
+}
