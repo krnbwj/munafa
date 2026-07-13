@@ -1,0 +1,21 @@
+{
+  "id": "variant-25",
+  "name": "Experiment 25",
+  "trigger": "add_to_cart",
+  "steps": [
+    {
+      "id": "decide",
+      "type": "decide",
+      "params": {
+        "experiment": 25
+      }
+    },
+    {
+      "id": "notify",
+      "type": "notify",
+      "params": {
+        "channel": "sms"
+      }
+    }
+  ]
+}
