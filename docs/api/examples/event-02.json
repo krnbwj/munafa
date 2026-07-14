@@ -1,0 +1,18 @@
+{
+  "id": "evt_ex_2",
+  "type": "add_to_cart",
+  "occurredAt": "2026-06-03T12:00:00+05:30",
+  "source": "sdk",
+  "cart": {
+    "userId": "demo_2",
+    "amount": 1100,
+    "currency": "INR",
+    "items": [
+      {
+        "sku": "DEMO-2",
+        "qty": 1,
+        "price": 1100
+      }
+    ]
+  }
+}
