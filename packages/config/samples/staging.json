@@ -1,0 +1,23 @@
+{
+  "projectId": "staging",
+  "channels": [
+    "whatsapp",
+    "sms"
+  ],
+  "defaultChannel": "whatsapp",
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini",
+    "apiKeyEnv": "MUNAFA_LLM_API_KEY"
+  },
+  "discount": {
+    "minPercent": 5,
+    "maxPercent": 20,
+    "currency": "INR"
+  },
+  "skills": [
+    "remorse-guard",
+    "discount-optimizer"
+  ],
+  "dryRun": true
+}
