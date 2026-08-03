@@ -1,0 +1,15 @@
+{
+  "id": 20,
+  "customer": {
+    "id": 1020
+  },
+  "currency": "INR",
+  "total_price": "1300",
+  "line_items": [
+    {
+      "sku": "FIX-20",
+      "quantity": 1,
+      "price": "1300"
+    }
+  ]
+}
