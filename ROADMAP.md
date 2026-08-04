@@ -18,7 +18,7 @@ Living checklist. North-star narrative lives in [`docs/MUNAFA_HARNESS_PLAN.md`](
 
 - [ ] Persist dashboard settings to server (beyond localStorage)
 - [ ] End-to-end example: `examples/shopify` with `MUNAFA_DEMO=1`
-- [ ] Wire fraud_signal veto into default pipeline when `block: true`
+- [x] Wire fraud_signal veto into default pipeline when `block: true`
 - [ ] Publish `@munafa/sdk` / `@munafa/core` npm preview
 
 ## Next 2 weeks
