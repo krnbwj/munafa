@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="termbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2438"/>
+      <stop offset="100%" stop-color="#07131f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="18" fill="url(#termbg)"/>
+  <circle cx="36" cy="32" r="8" fill="#e07a5f"/>
+  <circle cx="60" cy="32" r="8" fill="#c6a15b"/>
+  <circle cx="84" cy="32" r="8" fill="#12a594"/>
+  <text x="120" y="38" fill="#8aa39a" font-family="ui-monospace,monospace" font-size="13">munafa-agent · MUNAFA_DEMO=1 · :8787</text>
+  <text x="36" y="90" fill="#12a594" font-family="ui-monospace,monospace" font-size="15">$</text>
+  <text x="56" y="90" fill="#e6f3f0" font-family="ui-monospace,monospace" font-size="15">curl -s http://localhost:8787/v1/demo | jq '.decision.offer'</text>
+  <text x="36" y="140" fill="#7bc4a8" font-family="ui-monospace,monospace" font-size="15">{</text>
+  <text x="56" y="170" fill="#b8d4e8" font-family="ui-monospace,monospace" font-size="15">"code": "MUNA8F2A",</text>
+  <text x="56" y="200" fill="#b8d4e8" font-family="ui-monospace,monospace" font-size="15">"percent": 12,</text>
+  <text x="56" y="230" fill="#b8d4e8" font-family="ui-monospace,monospace" font-size="15">"absoluteValue": 227.88,</text>
+  <text x="56" y="260" fill="#b8d4e8" font-family="ui-monospace,monospace" font-size="15">"currency": "INR",</text>
+  <text x="56" y="290" fill="#b8d4e8" font-family="ui-monospace,monospace" font-size="15">"channel": "whatsapp",</text>
+  <text x="56" y="320" fill="#b8d4e8" font-family="ui-monospace,monospace" font-size="15">"reason": "Munafa personalized offer (new)",</text>
+  <text x="56" y="350" fill="#b8d4e8" font-family="ui-monospace,monospace" font-size="15">"userId": "demo_shopper"</text>
+  <text x="36" y="380" fill="#7bc4a8" font-family="ui-monospace,monospace" font-size="15">}</text>
+  <text x="36" y="430" fill="#12a594" font-family="ui-monospace,monospace" font-size="15">$</text>
+  <text x="56" y="430" fill="#e6f3f0" font-family="ui-monospace,monospace" font-size="15">curl -s http://localhost:8787/.well-known/munafa | jq .mandate_format</text>
+  <text x="36" y="470" fill="#c6a15b" font-family="ui-monospace,monospace" font-size="15">"ap2-compatible"</text>
+  <text x="36" y="530" fill="#8aa39a" font-family="ui-monospace,monospace" font-size="14"># Engine bounded the %. LLM never touched the number.</text>
+  <text x="36" y="560" fill="#8aa39a" font-family="ui-monospace,monospace" font-size="14"># Time-to-first-coupon: &lt; 5 minutes · no API keys required.</text>
+  <rect x="36" y="600" width="420" height="56" rx="10" fill="#0e7c6b" opacity="0.25" stroke="#12a594"/>
+  <text x="56" y="635" fill="#12a594" font-family="ui-monospace,monospace" font-size="15" font-weight="700">✓ demo coupon minted · dry-run notify</text>
+</svg>

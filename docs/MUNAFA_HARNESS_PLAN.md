@@ -186,8 +186,8 @@ Static tier bands are the floor, not the ceiling. Optional `@munafa/bandit` sele
 - [x] Remorse scheduler + session cooldown + dedupe/rate-limit
 - [x] Dashboard live agent overview + traces
 - [x] Shopify bridge example + CLI init/doctor
-- [ ] Viral README + landing wow (munafa.zyuga.ai) + &lt;5 min getting-started
-- [ ] Agentic stub: `/.well-known/munafa` + `DiscountMandate` schema + `@munafa/mcp` demo tool
+- [x] Viral README + landing wow (munafa.zyuga.ai) + &lt;5 min getting-started
+- [x] Agentic stub: `/.well-known/munafa` + `DiscountMandate` schema + `@munafa/mcp` demo tool
 
 ### Next 2 weeks
 
@@ -197,12 +197,12 @@ Static tier bands are the floor, not the ceiling. Optional `@munafa/bandit` sele
 - [ ] Publish `@munafa/sdk` / `@munafa/core` preview to npm
 - [ ] Landing CTAs → GitHub + quickstart; example repos linked
 - [x] Fraud / inventory / margin tools wired in default agent path
-- [ ] **Fraud-guard skill hardened** for public launch (velocity, churn, redemption anomalies) — *promoted from stretch*
-- [ ] `@munafa/mcp` stub: one MCP tool wrapping `decideDiscount` against demo mode
-- [ ] `/.well-known/munafa` manifest schema (static JSON, no signing yet)
+- [ ] **Fraud-guard skill hardened** for public launch (velocity, churn, redemption anomalies) — *promoted from stretch* *(heuristics landed in `fraudSignal`; full skill packaging still open)*
+- [x] `@munafa/mcp` stub: one MCP tool wrapping `decideDiscount` against demo mode
+- [x] `/.well-known/munafa` manifest schema (static JSON, no signing yet)
 - [ ] Load tests on cart ingest → decide → notify path
 - [ ] Hot-load `skills/*` (eliminate builtin drift)
-- [ ] Config: `brand_id` namespace + multi-currency foundations
+- [x] Config: `brand_id` namespace + multi-currency foundations
 
 ### Public launch
 
@@ -271,10 +271,10 @@ Checklist for the next coding sessions (in priority order):
 8. [x] Dashboard settings persistence (localStorage) + live traces UI
 9. [x] Harness tools exercised in default loop (margin, coupon, inventory, channel, lookup)
 10. [x] Update `ROADMAP.md` as tasks land; keep this plan as the north star
-11. [ ] Merge agentic-commerce addendum into this plan + ROADMAP (tracks A–H)
-12. [ ] Viral README + landing polish + getting-started &lt;5 min
-13. [ ] `DiscountMandate` types + `/.well-known/munafa` + `@munafa/mcp` stub against demo
-14. [ ] Harden fraud-guard for launch (velocity / churn / redemption)
+11. [x] Merge agentic-commerce addendum into this plan + ROADMAP (tracks A–H)
+12. [x] Viral README + landing polish + getting-started &lt;5 min
+13. [x] `DiscountMandate` types + `/.well-known/munafa` + `@munafa/mcp` stub against demo
+14. [ ] Harden fraud-guard for launch (velocity / churn / redemption) — *heuristics in; skill packaging TBD*
 
 **Still open:** server-persisted dashboard→agent sync, npm preview publish, skills hot-load, landing deploy, bandit package, identity stitch, LTV dashboard, Best Price Seen.
 

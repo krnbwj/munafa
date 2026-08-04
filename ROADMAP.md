@@ -12,24 +12,36 @@ Living checklist. North-star narrative lives in [`docs/MUNAFA_HARNESS_PLAN.md`](
 - [x] Builtin skills wired in pipeline (remorse, optimizer, loyalty, AOV, abandon rescue)
 - [x] Shopify webhook HMAC + normalize; custom OMS adapter + tests
 - [x] SDK retries, typed `MunafaError`, local-agent README
-- [x] Master plan doc + README pointer
+- [x] Master plan + agentic-commerce addendum (§12)
 
-## Now
+## Now (viral OSS + agentic stubs)
 
+- [ ] Viral README + landing wow + &lt;5 min getting-started
+- [ ] `DiscountMandate` + `/.well-known/munafa` + `@munafa/mcp` stub
+- [ ] Fraud-guard harden (velocity / churn / redemption) — launch-blocking
 - [ ] Persist dashboard settings to server (beyond localStorage)
-- [ ] End-to-end example: `examples/shopify` with `MUNAFA_DEMO=1`
-- [x] Wire fraud_signal veto into default pipeline when `block: true`
+- [ ] Config `brand_id` + multi-currency foundations
 - [ ] Publish `@munafa/sdk` / `@munafa/core` npm preview
+- [x] Wire fraud_signal veto into default pipeline when `block: true`
+- [x] End-to-end example: `examples/shopify-app` with `MUNAFA_DEMO=1`
 
 ## Next 2 weeks
 
 - [ ] `create-munafa` one-command scaffold (Shopify + custom OMS)
 - [ ] Remorse-rescue workflow audit API
-- [ ] Landing CTAs → GitHub + quickstart
 - [ ] Load test cart ingest → decide → notify
+- [ ] Hot-load `skills/*`
+- [ ] Guest identity stitch + LTV metrics scaffolding
 
 ## Public launch
 
 - [ ] README demo GIF + tagged `v0.1.0`
 - [ ] munafa.zyuga.ai live funnel
+- [ ] Mandate signing + Best Price Seen hook
 - [ ] First production design partner
+
+## Post-v0.1
+
+- [ ] `@munafa/bandit` (default off)
+- [ ] AP2 / UCP certification
+- [ ] Skill marketplace revenue share

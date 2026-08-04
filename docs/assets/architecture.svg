@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="720" viewBox="0 0 1400 720">
+  <rect width="1400" height="720" fill="#eef3f7"/>
+  <text x="48" y="56" fill="#07131f" font-family="system-ui,sans-serif" font-size="28" font-weight="800">Munafa decide loop</text>
+  <text x="48" y="88" fill="#3d5566" font-family="system-ui,sans-serif" font-size="15">Cart event → skills → engine bounds → mandate → notify</text>
+  <!-- boxes -->
+  <rect x="48" y="160" width="200" height="90" rx="14" fill="#0b2438"/>
+  <text x="72" y="210" fill="#e6f3f0" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Cart / Shopify</text>
+  <text x="72" y="232" fill="#7bc4a8" font-family="system-ui,sans-serif" font-size="12">SDK · webhooks · OMS</text>
+
+  <rect x="300" y="160" width="200" height="90" rx="14" fill="#0e7c6b"/>
+  <text x="324" y="210" fill="#fff" font-family="system-ui,sans-serif" font-size="16" font-weight="700">apps/agent</text>
+  <text x="324" y="232" fill="#d7f0ea" font-family="system-ui,sans-serif" font-size="12">pipeline · demo mode</text>
+
+  <rect x="552" y="120" width="200" height="90" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="2"/>
+  <text x="576" y="170" fill="#07131f" font-family="system-ui,sans-serif" font-size="16" font-weight="700">skills/*</text>
+  <text x="576" y="192" fill="#3d5566" font-family="system-ui,sans-serif" font-size="12">remorse · loyalty · fraud</text>
+
+  <rect x="552" y="240" width="200" height="90" rx="14" fill="#fff" stroke="#0e7c6b" stroke-width="2"/>
+  <text x="576" y="290" fill="#07131f" font-family="system-ui,sans-serif" font-size="16" font-weight="700">@munafa/harness</text>
+  <text x="576" y="312" fill="#3d5566" font-family="system-ui,sans-serif" font-size="12">tools · memory · loop</text>
+
+  <rect x="804" y="160" width="220" height="90" rx="14" fill="#07131f"/>
+  <text x="828" y="205" fill="#12a594" font-family="system-ui,sans-serif" font-size="16" font-weight="700">@munafa/core</text>
+  <text x="828" y="227" fill="#e6f3f0" font-family="system-ui,sans-serif" font-size="12">decideDiscount · bounds</text>
+
+  <rect x="1080" y="100" width="260" height="90" rx="14" fill="#12a594"/>
+  <text x="1104" y="150" fill="#07131f" font-family="system-ui,sans-serif" font-size="16" font-weight="700">DiscountMandate</text>
+  <text x="1104" y="172" fill="#0b2438" font-family="system-ui,sans-serif" font-size="12">AP2-compatible · signed</text>
+
+  <rect x="1080" y="220" width="260" height="90" rx="14" fill="#0b2438"/>
+  <text x="1104" y="270" fill="#e6f3f0" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Notifications</text>
+  <text x="1104" y="292" fill="#7bc4a8" font-family="system-ui,sans-serif" font-size="12">WA · SMS · push · in-app</text>
+
+  <!-- arrows -->
+  <path d="M248 205 H300" stroke="#07131f" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M500 205 H552" stroke="#07131f" stroke-width="2"/>
+  <path d="M752 205 H804" stroke="#07131f" stroke-width="2"/>
+  <path d="M1024 185 H1080" stroke="#07131f" stroke-width="2"/>
+  <path d="M1024 225 H1080 265" stroke="#07131f" stroke-width="2"/>
+
+  <rect x="48" y="400" width="1304" height="260" rx="18" fill="#fff" stroke="#d5e0dc"/>
+  <text x="80" y="450" fill="#07131f" font-family="system-ui,sans-serif" font-size="18" font-weight="700">Engine-first contract</text>
+  <text x="80" y="490" fill="#3d5566" font-family="system-ui,sans-serif" font-size="15">1. Skills propose context (regret risk, loyalty, AOV) — they never set the percent.</text>
+  <text x="80" y="525" fill="#3d5566" font-family="system-ui,sans-serif" font-size="15">2. decideDiscount clamps to config.discount bounds and margin headroom.</text>
+  <text x="80" y="560" fill="#3d5566" font-family="system-ui,sans-serif" font-size="15">3. LLM (optional) writes offer copy only. Fraud / inventory / margin tools can veto.</text>
+  <text x="80" y="595" fill="#3d5566" font-family="system-ui,sans-serif" font-size="15">4. Emit signed DiscountMandate + deliver on the preferred channel (or return to MCP agent).</text>
+</svg>

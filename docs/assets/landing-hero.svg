@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef3f7"/>
+      <stop offset="45%" stop-color="#dce9e6"/>
+      <stop offset="100%" stop-color="#c9dde8"/>
+    </linearGradient>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2438"/>
+      <stop offset="55%" stop-color="#0e7c6b"/>
+      <stop offset="100%" stop-color="#b8d4e8"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12a594"/>
+      <stop offset="100%" stop-color="#b8d4e8"/>
+    </linearGradient>
+    <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M0 36h72M36 0v72" stroke="#07131f" stroke-opacity="0.05" stroke-width="1" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="860" fill="url(#bg)"/>
+  <rect width="1440" height="860" fill="url(#grid)"/>
+  <ellipse cx="1180" cy="280" rx="420" ry="400" fill="url(#orb)" opacity="0.92"/>
+  <ellipse cx="1280" cy="720" rx="280" ry="220" fill="#b8d4e8" opacity="0.55"/>
+  <!-- nav -->
+  <text x="64" y="52" fill="#0e7c6b" font-family="system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="2">ZYUGA</text>
+  <text x="64" y="78" fill="#07131f" font-family="system-ui,sans-serif" font-size="22" font-weight="800">Munafa</text>
+  <rect x="1180" y="42" width="180" height="40" rx="10" fill="#07131f"/>
+  <text x="1210" y="68" fill="#e6f3f0" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Star on GitHub</text>
+  <!-- hero copy -->
+  <text x="64" y="280" fill="#0e7c6b" font-family="system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="3">ZYUGA</text>
+  <text x="64" y="380" fill="#07131f" font-family="system-ui,sans-serif" font-size="96" font-weight="800">Munafa</text>
+  <text x="64" y="450" fill="#07131f" font-family="system-ui,sans-serif" font-size="34" font-weight="700">Personalized discounts</text>
+  <text x="64" y="492" fill="#07131f" font-family="system-ui,sans-serif" font-size="34" font-weight="700">before regret sets in.</text>
+  <text x="64" y="545" fill="#3d5566" font-family="system-ui,sans-serif" font-size="18">Open-source AI harness for D2C — engine-bounded</text>
+  <text x="64" y="570" fill="#3d5566" font-family="system-ui,sans-serif" font-size="18">coupons on WhatsApp, SMS, push, or in-app.</text>
+  <rect x="64" y="610" width="168" height="48" rx="10" fill="#0e7c6b"/>
+  <text x="88" y="641" fill="#f4fbf9" font-family="system-ui,sans-serif" font-size="16" font-weight="600">View on GitHub</text>
+  <rect x="248" y="610" width="210" height="48" rx="10" fill="none" stroke="#07131f" stroke-width="2"/>
+  <text x="270" y="641" fill="#07131f" font-family="system-ui,sans-serif" font-size="16" font-weight="600">60-second quickstart</text>
+  <!-- signal visual -->
+  <path d="M820 560 C 920 320, 1000 620, 1100 400 S 1240 280, 1340 340" fill="none" stroke="url(#signal)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="820" cy="560" r="10" fill="#0e7c6b"/>
+  <circle cx="1100" cy="400" r="14" fill="#12a594"/>
+  <circle cx="1340" cy="340" r="18" fill="#07131f" stroke="#12a594" stroke-width="3"/>
+  <text x="800" y="595" fill="#0b2438" font-family="system-ui,sans-serif" font-size="16" font-weight="600" opacity="0.7">cart</text>
+  <text x="1070" y="380" fill="#07131f" font-family="system-ui,sans-serif" font-size="24" font-weight="800">12%</text>
+  <text x="1310" y="320" fill="#07131f" font-family="system-ui,sans-serif" font-size="14" font-weight="600">offer</text>
+</svg>

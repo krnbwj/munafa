@@ -15,28 +15,28 @@ Living checklist — north star: [`MUNAFA_HARNESS_PLAN.md`](./MUNAFA_HARNESS_PLA
 - [x] Shopify bridge example (`examples/shopify-app/server.mjs`)
 - [x] `munafa init` + `munafa doctor` (agent reachability + demo)
 - [x] Master plan + agentic-commerce addendum (§12 tracks A–H)
+- [x] Viral README + preview assets + getting-started / harness / integrations docs
+- [x] Landing wow (Syne/Outfit, brand-first, quickstart + skills + GitHub CTA)
+- [x] `DiscountMandate` schema + signing helper in `@munafa/core`
+- [x] `GET /.well-known/munafa` + `POST /v1/offer` on agent
+- [x] `@munafa/mcp` stub: `get_discount_mandate` against demo engine
+- [x] Fraud heuristics: session velocity / churn / redemption anomaly (+ force block)
+- [x] Config `brandId` namespace foundation
 
-## Next (viral OSS + agentic stubs)
+## Next
 
-- [ ] Viral README (problem → SDK → demo curl → mermaid → stars)
-- [ ] Landing wow for munafa.zyuga.ai + GitHub / 60s quickstart CTAs
-- [ ] Getting-started: clone → demo coupon in &lt;5 min (`MUNAFA_DEMO=1`)
-- [ ] `DiscountMandate` schema in `@munafa/core` (+ self-signed helper)
-- [ ] `GET /.well-known/munafa` on agent (static JSON, no signing yet)
-- [ ] `@munafa/mcp` stub: `get_discount_mandate` against demo mode
-- [ ] Fraud-guard harden: velocity / churn / redemption anomalies (launch-blocking)
 - [ ] Persist dashboard settings to agent config file / API
 - [ ] Hot-load `skills/*` packages (single source vs builtin mirror)
 - [ ] Redis-backed coupon collision + session store
 - [ ] Publish `@munafa/sdk` / `@munafa/core` npm preview
-- [ ] Config: `brand_id` namespace + multi-currency foundations
+- [ ] Live GIF for README (`docs/assets/demo.gif`)
+- [ ] Fraud-guard as packaged skill (beyond builtin tool)
 - [ ] Design-partner Shopify install path
 
 ## Public launch
 
-- [ ] README GIF + tagged `v0.1.0`
-- [ ] munafa.zyuga.ai live funnel
-- [ ] `DiscountMandate` signing (AP2-compatible, self-signed OK)
+- [ ] Tagged `v0.1.0` + munafa.zyuga.ai live funnel
+- [ ] `DiscountMandate` public-key signing
 - [ ] Guest-checkout identity stitching
 - [ ] LTV-adjusted metrics in dashboard
 - [ ] Best Price Seen trust hook
