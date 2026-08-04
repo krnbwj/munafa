@@ -273,6 +273,28 @@ importers:
         specifier: ^3.2.1
         version: 3.2.7(@types/node@22.20.1)(tsx@4.23.5)
 
+  packages/mcp:
+    dependencies:
+      '@munafa/config':
+        specifier: workspace:*
+        version: link:../config
+      '@munafa/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: ^22.15.29
+        version: 22.20.1
+      tsup:
+        specifier: ^8.5.0
+        version: 8.5.1(postcss@8.5.25)(tsx@4.23.5)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.2.1
+        version: 3.2.7(@types/node@22.20.1)(tsx@4.23.5)
+
   packages/notifications:
     dependencies:
       '@munafa/config':

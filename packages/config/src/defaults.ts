@@ -2,6 +2,7 @@ import type { MunafaConfig } from "./schema.js";
 
 export const defaultConfig = (): MunafaConfig => ({
   projectId: "demo",
+  brandId: "default",
   apiBaseUrl: "https://api.munafa.zyuga.ai",
   channels: ["whatsapp", "sms", "push", "in_app"],
   defaultChannel: "whatsapp",

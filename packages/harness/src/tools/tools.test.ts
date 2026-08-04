@@ -46,6 +46,24 @@ describe("fraudSignal", () => {
     });
     expect(r.block).toBe(true);
   });
+
+  it("flags session velocity and coupon redemption anomalies", () => {
+    const velocity = fraudSignal({ userId: "u", sessionVelocity: 6 });
+    expect(velocity.flags).toContain("session_velocity");
+
+    const redeem = fraudSignal({
+      userId: "u",
+      couponRedemptionCount: 12,
+      couponRedemptionTarget: 1,
+    });
+    expect(redeem.flags).toContain("coupon_redemption_anomaly");
+    expect(redeem.block).toBe(true);
+  });
+
+  it("flags account churn proxies", () => {
+    const r = fraudSignal({ userId: "u_new", accountChurnCount: 4, orderCount: 0 });
+    expect(r.flags).toContain("account_churn");
+  });
 });
 
 describe("checkInventory", () => {

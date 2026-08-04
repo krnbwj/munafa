@@ -31,9 +31,13 @@ describe("decideDiscount", () => {
       bounds: { minPercent: 5, maxPercent: 15 },
       currency: "INR",
       regretRisk: 0.8,
+      signingSecret: "test",
     });
     expect(d.offer).toBeTruthy();
     expect(d.offer!.percent).toBeGreaterThanOrEqual(5);
     expect(d.offer!.percent).toBeLessThanOrEqual(15);
+    expect(d.mandate).toBeTruthy();
+    expect(d.mandate!.pct).toBe(d.offer!.percent);
+    expect(d.mandate!.signature).toHaveLength(64);
   });
 });

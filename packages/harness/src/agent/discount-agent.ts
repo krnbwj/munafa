@@ -1,4 +1,4 @@
-import { decideDiscount, clampPercent, percentToAbsolute, newDiscountCode } from "@munafa/core";
+import { decideDiscount, clampPercent, percentToAbsolute, newDiscountCode, createDiscountMandate } from "@munafa/core";
 import type { MunafaConfig } from "@munafa/config";
 import type { LlmProviderClient } from "@munafa/llm";
 import { buildDiscountPrompt, parseDiscountReply } from "@munafa/llm";
@@ -136,6 +136,18 @@ export function createDiscountAgent(config: MunafaConfig, opts: DiscountAgentOpt
         }
         toolCalls.push({ name: "coupon_collision", input: { code }, output: check });
         heuristic.offer = { ...heuristic.offer, code, channel: channelPick.channel };
+        if (heuristic.mandate) {
+          heuristic.mandate = createDiscountMandate({
+            cartId: heuristic.mandate.cart_id,
+            userRef: heuristic.mandate.user_ref,
+            pct: heuristic.offer.percent,
+            maxAmount: heuristic.mandate.max_amount,
+            currency: heuristic.offer.currency,
+            code,
+            expiresAt: heuristic.offer.expiresAt,
+            reasonTrace: [...heuristic.traces, ...ctx.traces],
+          });
+        }
         ctx.traces.push(`tool:coupon_collision:ok=${!check.collision}`);
 
         // Re-check margin safety at proposed percent
@@ -202,14 +214,26 @@ export function createDiscountAgent(config: MunafaConfig, opts: DiscountAgentOpt
           skillId: "llm-polish",
           channel: channelPick.channel,
         };
-        ctx.traces.push(`llm:provider=${reply.provider}`, `llm:percent=${percent}`);
+        const traces = [...heuristic.traces, `llm:provider=${reply.provider}`, `llm:percent=${percent}`];
+        const mandate = createDiscountMandate({
+          cartId: ctx.event.cart.sessionId ?? ctx.event.id,
+          userRef: ctx.event.cart.userId,
+          pct: percent,
+          maxAmount: config.discount.maxAbsolute,
+          currency: offer.currency,
+          code,
+          expiresAt: offer.expiresAt,
+          reasonTrace: traces,
+        });
+        ctx.traces.push(...traces.slice(heuristic.traces.length));
         toolCalls.push({ name: "llm_discount", input: { messages }, output: reply });
         return {
           decision: {
             offer,
+            mandate,
             skipped: false,
             confidence: 0.85,
-            traces: [...heuristic.traces, `llm:provider=${reply.provider}`],
+            traces,
           },
           toolCalls,
           done: true,

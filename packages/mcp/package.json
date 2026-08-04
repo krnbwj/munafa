@@ -1,0 +1,35 @@
+{
+  "name": "@munafa/mcp",
+  "version": "0.1.0",
+  "private": false,
+  "description": "MCP server exposing Munafa decideDiscount as get_discount_mandate",
+  "type": "module",
+  "bin": {
+    "munafa-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts --format esm --dts --clean",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@munafa/core": "workspace:*",
+    "@munafa/config": "workspace:*"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.1",
+    "@types/node": "^22.15.29"
+  }
+}

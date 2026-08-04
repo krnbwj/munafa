@@ -24,6 +24,8 @@ export const DiscountBoundsSchema = z.object({
 
 export const MunafaConfigSchema = z.object({
   projectId: z.string().min(1),
+  /** Multi-brand namespace — MIG teams run several storefronts under one company */
+  brandId: z.string().min(1).default("default"),
   apiBaseUrl: z.string().url().default("https://api.munafa.zyuga.ai"),
   channels: z.array(ChannelSchema).min(1),
   defaultChannel: ChannelSchema.default("whatsapp"),

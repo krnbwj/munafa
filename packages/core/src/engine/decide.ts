@@ -5,6 +5,7 @@ import { clampPercent, percentToAbsolute, respectAbsoluteCap } from "./bounds.js
 import { scoreDiscount } from "./score.js";
 import { newDiscountCode } from "../events/id.js";
 import { isActionableEvent } from "../events/validate.js";
+import { createDiscountMandate } from "../mandate/create.js";
 
 export interface DecideInput {
   event: CartEvent;
@@ -17,6 +18,9 @@ export interface DecideInput {
   channel?: DiscountOffer["channel"];
   skillId?: string;
   reason?: string;
+  /** When false, skip mandate emission (default true) */
+  emitMandate?: boolean;
+  signingSecret?: string;
 }
 
 export function decideDiscount(input: DecideInput): DiscountDecision {
@@ -70,8 +74,26 @@ export function decideDiscount(input: DecideInput): DiscountDecision {
     userId: cart.userId,
   };
 
+  const mandate =
+    input.emitMandate === false
+      ? null
+      : createDiscountMandate({
+          cartId: cart.sessionId ?? input.event.id,
+          userRef: cart.userId,
+          pct: percent,
+          maxAmount: input.bounds.maxAbsolute,
+          currency: input.currency,
+          code: offer.code,
+          expiresAt,
+          reasonTrace: traces,
+          signingSecret: input.signingSecret,
+        });
+
+  if (mandate) traces.push(`mandate:${mandate.mandate_id}`);
+
   return {
     offer,
+    mandate,
     skipped: false,
     confidence: 0.7 + Math.min(0.25, (input.regretRisk ?? 0.55) * 0.3),
     traces,
