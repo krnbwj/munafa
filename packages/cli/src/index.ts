@@ -11,6 +11,8 @@ program
   .description("Scaffold a self-hosted Munafa project")
   .action((dir: string) => initProject(dir));
 
-program.command("doctor").description("Check local Munafa setup").action(() => doctor());
+program.command("doctor").description("Check local Munafa setup").action(async () => {
+  await doctor();
+});
 
 program.parse();

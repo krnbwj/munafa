@@ -61,7 +61,28 @@ describe("registerBuiltinTools", () => {
     const reg = new ToolRegistry();
     registerBuiltinTools(reg);
     expect(reg.list()).toEqual(
-      expect.arrayContaining(["score_cart", "estimate_margin", "coupon_collision", "fraud_signal"]),
+      expect.arrayContaining([
+        "score_cart",
+        "estimate_margin",
+        "coupon_collision",
+        "fraud_signal",
+        "lookup_customer",
+        "channel_preference",
+        "check_inventory",
+      ]),
     );
+  });
+});
+
+describe("lookupCustomer / channelPreference", () => {
+  it("tiers by order count", async () => {
+    const { lookupCustomer } = await import("./lookup-customer.js");
+    expect(lookupCustomer({ userId: "u", orderCount: 12 }).tier).toBe("vip");
+    expect(lookupCustomer({ userId: "u", orderCount: 0 }).tier).toBe("new");
+  });
+
+  it("picks channel from hint", async () => {
+    const { channelPreference } = await import("./channel-preference.js");
+    expect(channelPreference({ hint: "sms" }).channel).toBe("sms");
   });
 });

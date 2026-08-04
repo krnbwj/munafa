@@ -48,3 +48,7 @@ export { estimateMargin } from "./estimate-margin.js";
 export { couponCollision, resetCouponCollisionStore } from "./coupon-collision.js";
 export { fraudSignal } from "./fraud-signal.js";
 export { checkInventory } from "./check-inventory.js";
+export { lookupCustomer } from "./lookup-customer.js";
+export { channelPreference } from "./channel-preference.js";
+export { timezoneNow } from "./timezone-now.js";
+export { segmentTag } from "./segment-tag.js";

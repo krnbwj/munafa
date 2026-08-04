@@ -5,6 +5,7 @@ const links = [
   { href: "/llm", label: "LLM keys" },
   { href: "/tiers", label: "Tiers" },
   { href: "/skills", label: "Skills" },
+  { href: "/traces", label: "Traces" },
 ];
 
 export function Shell({ children }: { children: React.ReactNode }) {

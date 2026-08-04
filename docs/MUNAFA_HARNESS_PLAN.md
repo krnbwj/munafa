@@ -146,21 +146,26 @@ flowchart LR
 ### Now (this sprint)
 
 - [x] Monorepo skeleton: SDK, harness, core engine, agent, dashboard, landing
-- [ ] **Demo mode** that mints a real mock coupon end-to-end without LLM/SMS keys
-- [ ] Deepen harness agent: optional LLM copy step, richer traces, tool use
-- [ ] Harden SDK: typed errors, retries, clearer README
-- [ ] Shopify webhook + custom OMS normalization with tests
-- [ ] Master plan doc (this file) + README pointer
+- [x] **Demo mode** that mints a real mock coupon end-to-end without LLM/SMS keys
+- [x] Deepen harness agent: optional LLM copy step, richer traces, tool use
+- [x] Harden SDK: typed errors, retries, clearer README
+- [x] Shopify webhook + custom OMS normalization with tests
+- [x] Master plan doc (this file) + README pointer
+- [x] Unified pipeline + MemoryStore + audit/traces APIs
+- [x] Remorse scheduler + session cooldown + dedupe/rate-limit
+- [x] Dashboard live agent overview + traces
+- [x] Shopify bridge example + CLI init/doctor
 
 ### Next 2 weeks
 
-- [ ] Persist dashboard settings (tiers, channel keys, skill toggles)
-- [ ] Remorse-rescue workflow polish + decision audit API
-- [ ] `create-munafa` one-command scaffold (Shopify example + custom OMS)
+- [ ] Persist dashboard settings (tiers, channel keys, skill toggles) → agent API
+- [ ] Remorse-rescue workflow polish + decision audit UI polish
+- [ ] `create-munafa` one-command scaffold outside monorepo (published packages)
 - [ ] Publish `@munafa/sdk` / `@munafa/core` preview to npm
 - [ ] Landing CTAs → GitHub + quickstart; example repos linked
-- [ ] Fraud / inventory / margin tools wired in default agent path
+- [x] Fraud / inventory / margin tools wired in default agent path
 - [ ] Load tests on cart ingest → decide → notify path
+- [ ] Hot-load `skills/*` (eliminate builtin drift)
 
 ### Public launch
 
@@ -208,11 +213,11 @@ Checklist for the next coding sessions (in priority order):
 5. [x] Shopify webhook HMAC verify + CartEvent mapping tests
 6. [x] Custom OMS adapter: normalize arbitrary payloads → `CartEvent`
 7. [x] Builtin skills registration in agent pipeline (remorse / loyalty / AOV)
-8. [ ] Dashboard settings persistence (localStorage → later server)
-9. [x] Harness tools exercised in default loop (margin estimate, coupon collision)
+8. [x] Dashboard settings persistence (localStorage) + live traces UI
+9. [x] Harness tools exercised in default loop (margin, coupon, inventory, channel, lookup)
 10. [x] Update `ROADMAP.md` as tasks land; keep this plan as the north star
 
-**Still open:** server-persisted dashboard settings, `examples/shopify`, fraud veto in pipeline, npm preview publish.
+**Still open:** server-persisted dashboard→agent sync, npm preview publish, skills hot-load, landing deploy.
 
 ---
 

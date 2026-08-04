@@ -16,6 +16,7 @@ function demoCartEvent(): CartEvent {
       currency: "INR",
       orderCount: 0,
       channelHint: "whatsapp",
+      sessionId: `demo_${Date.now()}`,
       items: [
         { sku: "TEE-01", title: "Organic Tee", qty: 1, price: 1299 },
         { sku: "SOCK-02", title: "Merino Socks", qty: 1, price: 600 },
@@ -24,23 +25,43 @@ function demoCartEvent(): CartEvent {
   };
 }
 
+function cors(res: import("node:http").ServerResponse) {
+  res.setHeader("access-control-allow-origin", "*");
+  res.setHeader("access-control-allow-methods", "GET,POST,OPTIONS");
+  res.setHeader("access-control-allow-headers", "content-type,authorization");
+}
+
 export function startAgentServer(port = Number(process.env.PORT ?? 8787)) {
   const config = defaultConfig();
-  // Default dry-run / demo mode — no real SMS or LLM keys required
   config.dryRun = process.env.MUNAFA_DRY_RUN !== "0";
   if (process.env.MUNAFA_DEMO === "1") config.dryRun = true;
 
+  // Optional skill/channel overrides from dashboard-exported env
+  if (process.env.MUNAFA_SKILLS) {
+    config.skills = process.env.MUNAFA_SKILLS.split(",").map((s) => s.trim()).filter(Boolean);
+  }
+  if (process.env.MUNAFA_CHANNELS) {
+    config.channels = process.env.MUNAFA_CHANNELS.split(",").map((s) => s.trim()).filter(Boolean) as typeof config.channels;
+  }
+
   const pipeline = createDiscountPipeline(config);
   const watcher = new CartWatcher();
-  // Watcher is for fan-out / logging only — do NOT re-run the pipeline
   watcher.onEvent(async (event) => {
     console.info(`[munafa:watch] ${event.type} user=${event.cart.userId} amount=${event.cart.amount}`);
   });
 
   const server = createServer(async (req, res) => {
-    const url = req.url ?? "/";
+    cors(res);
+    const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
+    const path = url.pathname;
 
-    if (req.method === "GET" && url === "/health") {
+    if (req.method === "OPTIONS") {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+
+    if (req.method === "GET" && path === "/health") {
       res.writeHead(200, { "content-type": "application/json" });
       res.end(
         JSON.stringify({
@@ -48,12 +69,15 @@ export function startAgentServer(port = Number(process.env.PORT ?? 8787)) {
           service: "munafa-agent",
           mode: pipeline.mode,
           dryRun: config.dryRun,
+          scheduled: pipeline.scheduler.size(),
+          offers: pipeline.listRecentOffers(1).length >= 0 ? pipeline.store.listEvents().length : 0,
+          events: pipeline.store.listEvents().length,
         }),
       );
       return;
     }
 
-    if (req.method === "GET" && url === "/v1/demo") {
+    if (req.method === "GET" && path === "/v1/demo") {
       try {
         const event = demoCartEvent();
         const result = await pipeline.handle(event);
@@ -67,7 +91,21 @@ export function startAgentServer(port = Number(process.env.PORT ?? 8787)) {
       return;
     }
 
-    if (req.method === "POST" && url === "/v1/events") {
+    if (req.method === "GET" && path === "/v1/traces") {
+      const limit = Number(url.searchParams.get("limit") ?? 50);
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ traces: pipeline.listTraces(limit) }));
+      return;
+    }
+
+    if (req.method === "GET" && path === "/v1/offers") {
+      const limit = Number(url.searchParams.get("limit") ?? 50);
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ offers: pipeline.listRecentOffers(limit) }));
+      return;
+    }
+
+    if (req.method === "POST" && path === "/v1/events") {
       const chunks: Buffer[] = [];
       for await (const c of req) chunks.push(c as Buffer);
       try {
@@ -83,6 +121,8 @@ export function startAgentServer(port = Number(process.env.PORT ?? 8787)) {
             notifications: result.notifications,
             traces: result.traces,
             mode: result.mode,
+            deferred: result.deferred ?? false,
+            auditId: result.auditId,
           }),
         );
       } catch (err) {
@@ -92,9 +132,11 @@ export function startAgentServer(port = Number(process.env.PORT ?? 8787)) {
       return;
     }
 
-    if (req.method === "GET" && url.startsWith("/v1/users/") && url.endsWith("/offers")) {
+    const offersMatch = path.match(/^\/v1\/users\/([^/]+)\/offers$/);
+    if (req.method === "GET" && offersMatch) {
+      const userId = decodeURIComponent(offersMatch[1]!);
       res.writeHead(200, { "content-type": "application/json" });
-      res.end(JSON.stringify({ offers: [] }));
+      res.end(JSON.stringify({ offers: pipeline.listOffers(userId) }));
       return;
     }
 
@@ -105,7 +147,9 @@ export function startAgentServer(port = Number(process.env.PORT ?? 8787)) {
   server.listen(port, () => {
     console.log(`Munafa agent listening on :${port} (mode=${pipeline.mode}, dryRun=${config.dryRun})`);
     console.log(`  GET  /health`);
-    console.log(`  GET  /v1/demo     ← local demo (no keys)`);
+    console.log(`  GET  /v1/demo`);
+    console.log(`  GET  /v1/traces`);
+    console.log(`  GET  /v1/offers`);
     console.log(`  POST /v1/events`);
   });
   return server;

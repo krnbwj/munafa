@@ -7,6 +7,9 @@ import { ToolRegistry } from "../tools/registry.js";
 import { registerBuiltinTools } from "../tools/builtin.js";
 import { estimateMargin } from "../tools/estimate-margin.js";
 import { couponCollision } from "../tools/coupon-collision.js";
+import { checkInventory } from "../tools/check-inventory.js";
+import { lookupCustomer } from "../tools/lookup-customer.js";
+import { channelPreference } from "../tools/channel-preference.js";
 
 export interface DiscountAgentOptions {
   /** When set, polish the heuristic with an LLM (or mock) suggestion. */
@@ -25,8 +28,62 @@ export function createDiscountAgent(config: MunafaConfig, opts: DiscountAgentOpt
     name: "munafa-discount-agent",
     async handle(ctx: AgentContext): Promise<AgentStepResult> {
       const toolCalls: AgentStepResult["toolCalls"] = [];
+
+      // Tool: lookup customer → loyalty boost / tier
+      const customer = lookupCustomer({
+        userId: ctx.event.cart.userId,
+        orderCount: ctx.event.cart.orderCount,
+        cartAmount: ctx.event.cart.amount,
+        crm: ctx.memory.crm as
+          | { tier?: string; email?: string; phone?: string; ltv?: number }
+          | undefined,
+      });
+      toolCalls.push({
+        name: "lookup_customer",
+        input: { userId: ctx.event.cart.userId },
+        output: customer,
+      });
+      ctx.traces.push(`tool:lookup_customer:tier=${customer.tier}:boost=${customer.loyaltyBoost}`);
+
       const regretRisk = Number(ctx.memory.regretRisk ?? 0.55);
-      const loyaltyBoost = Number(ctx.memory.loyaltyBoost ?? 0);
+      const loyaltyBoost = Number(ctx.memory.loyaltyBoost ?? customer.loyaltyBoost ?? 0);
+
+      // Tool: inventory veto
+      const skus = ctx.event.cart.items.map((i) => i.sku).filter(Boolean);
+      const stock =
+        (ctx.memory.stock as Record<string, number> | undefined) ??
+        (ctx.event.cart as { stock?: Record<string, number> }).stock;
+      const inventory = checkInventory({ skus, stock });
+      toolCalls.push({ name: "check_inventory", input: { skus }, output: inventory });
+      ctx.traces.push(`tool:check_inventory:ok=${inventory.ok}`);
+      if (!inventory.ok) {
+        return {
+          decision: {
+            offer: null,
+            skipped: true,
+            skipReason: `inventory_unavailable:${inventory.unavailable.join(",")}`,
+            confidence: 1,
+            traces: [`inventory:block`],
+          },
+          toolCalls,
+          done: true,
+        };
+      }
+
+      // Tool: channel preference
+      const channelPick = channelPreference({
+        hint: ctx.event.cart.channelHint,
+        memoryChannel: ctx.memory.preferredChannel as string | undefined,
+        enabled: config.channels?.length
+          ? (config.channels as Array<"sms" | "whatsapp" | "push" | "in_app">)
+          : undefined,
+      });
+      toolCalls.push({
+        name: "channel_preference",
+        input: { hint: ctx.event.cart.channelHint },
+        output: channelPick,
+      });
+      ctx.traces.push(`tool:channel_preference:${channelPick.channel}:${channelPick.reason}`);
 
       // Tool: estimate margin headroom before deciding percent
       const margin = estimateMargin({
@@ -63,9 +120,9 @@ export function createDiscountAgent(config: MunafaConfig, opts: DiscountAgentOpt
         regretRisk,
         loyaltyBoost,
         marginHeadroom,
-        channel: ctx.event.cart.channelHint ?? config.defaultChannel,
+        channel: channelPick.channel,
         skillId: "harness",
-        reason: "Munafa personalized offer",
+        reason: `Munafa personalized offer (${customer.tier})`,
       });
       ctx.traces.push(...heuristic.traces);
 
@@ -78,7 +135,7 @@ export function createDiscountAgent(config: MunafaConfig, opts: DiscountAgentOpt
           check = couponCollision({ code, reserve: true });
         }
         toolCalls.push({ name: "coupon_collision", input: { code }, output: check });
-        heuristic.offer = { ...heuristic.offer, code };
+        heuristic.offer = { ...heuristic.offer, code, channel: channelPick.channel };
         ctx.traces.push(`tool:coupon_collision:ok=${!check.collision}`);
 
         // Re-check margin safety at proposed percent
@@ -143,6 +200,7 @@ export function createDiscountAgent(config: MunafaConfig, opts: DiscountAgentOpt
           absoluteValue: percentToAbsolute(ctx.event.cart.amount, percent),
           reason: parsed.reason,
           skillId: "llm-polish",
+          channel: channelPick.channel,
         };
         ctx.traces.push(`llm:provider=${reply.provider}`, `llm:percent=${percent}`);
         toolCalls.push({ name: "llm_discount", input: { messages }, output: reply });
