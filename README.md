@@ -56,6 +56,10 @@ pnpm dev:landing   # http://localhost:3000
 pnpm dev:dashboard # http://localhost:3001
 ```
 
+## Product & engineering plan
+
+See **[docs/MUNAFA_HARNESS_PLAN.md](./docs/MUNAFA_HARNESS_PLAN.md)** for vision, architecture, package maturity, roadmap, OSS strategy, and the immediate engineering checklist.
+
 ## GitHub
 
 ⭐ **https://github.com/krnbwj/munafa**
