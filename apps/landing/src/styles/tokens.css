@@ -1,14 +1,16 @@
 :root {
-  --munafa-ink: #0c1f1a;
-  --munafa-forest: #1a4d3e;
-  --munafa-leaf: #2f6f5e;
-  --munafa-mint: #7bc4a8;
-  --munafa-foam: #e8f5ef;
-  --munafa-sand: #f3ebe0;
-  --munafa-coral: #e07a5f;
-  --munafa-gold: #c6a15b;
-  --munafa-paper: #f7f3ec;
-  --munafa-line: rgba(12, 31, 26, 0.12);
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
-  --font-body: "Sora", "Avenir Next", "Segoe UI", sans-serif;
+  --munafa-ink: #07131f;
+  --munafa-deep: #0b2438;
+  --munafa-sea: #0e7c6b;
+  --munafa-teal: #12a594;
+  --munafa-foam: #e6f3f0;
+  --munafa-mist: #d7e4ef;
+  --munafa-sky: #b8d4e8;
+  --munafa-paper: #eef3f7;
+  --munafa-muted: #3d5566;
+  --munafa-line: rgba(7, 19, 31, 0.14);
+  --munafa-cta: #0e7c6b;
+  --munafa-cta-ink: #f4fbf9;
+  --font-display: "Syne", "Avenir Next Condensed", "Futura", sans-serif;
+  --font-body: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
 }

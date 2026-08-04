@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap");
 @import "./tokens.css";
 
 * {
@@ -22,14 +22,14 @@ a {
 }
 
 ::selection {
-  background: var(--munafa-mint);
-  color: var(--munafa-ink);
+  background: var(--munafa-teal);
+  color: #fff;
 }
 
 @keyframes munafa-rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -43,21 +43,31 @@ a {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(2%, -3%, 0) scale(1.04);
+    transform: translate3d(-2.5%, 3%, 0) scale(1.06);
   }
 }
 
-@keyframes munafa-shimmer {
+@keyframes munafa-pulse-line {
   0% {
-    background-position: 0% 50%;
+    stroke-dashoffset: 420;
   }
   100% {
-    background-position: 100% 50%;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes munafa-glow-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
   }
 }
 
 .rise {
-  animation: munafa-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: munafa-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .rise-delay-1 {
@@ -70,4 +80,13 @@ a {
 
 .rise-delay-3 {
   animation-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise-delay-1,
+  .rise-delay-2,
+  .rise-delay-3 {
+    animation: none;
+  }
 }

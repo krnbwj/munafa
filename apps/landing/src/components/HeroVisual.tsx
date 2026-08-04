@@ -1,4 +1,4 @@
-/** Full-bleed atmospheric visual plane behind hero copy. */
+/** Full-bleed atmospheric visual plane — cart→offer signal, not a floating card. */
 export function HeroVisual() {
   return (
     <div
@@ -14,79 +14,87 @@ export function HeroVisual() {
       <div
         style={{
           position: "absolute",
-          right: "-8%",
-          top: "8%",
-          width: "min(72vw, 720px)",
-          height: "min(72vw, 720px)",
-          borderRadius: "42% 58% 55% 45% / 48% 42% 58% 52%",
+          right: "-12%",
+          top: "-8%",
+          width: "min(78vw, 820px)",
+          height: "min(78vw, 820px)",
+          borderRadius: "46% 54% 48% 52% / 52% 44% 56% 48%",
           background:
-            "linear-gradient(135deg, rgba(47,111,94,0.85) 0%, rgba(26,77,62,0.9) 40%, rgba(224,122,95,0.55) 100%)",
-          animation: "munafa-drift 14s ease-in-out infinite",
-          filter: "saturate(1.05)",
+            "radial-gradient(circle at 35% 40%, rgba(18,165,148,0.55), transparent 58%), linear-gradient(145deg, rgba(11,36,56,0.92) 0%, rgba(14,124,107,0.75) 55%, rgba(184,212,232,0.35) 100%)",
+          animation: "munafa-drift 16s ease-in-out infinite",
         }}
       />
       <div
         style={{
           position: "absolute",
-          right: "6%",
-          bottom: "12%",
-          width: "min(48vw, 420px)",
-          height: "min(48vw, 420px)",
-          borderRadius: "60% 40% 50% 50% / 45% 55% 45% 55%",
-          background:
-            "linear-gradient(200deg, rgba(198,161,91,0.7), rgba(123,196,168,0.35) 60%, transparent)",
-          animation: "munafa-drift 18s ease-in-out infinite reverse",
+          right: "4%",
+          bottom: "-6%",
+          width: "min(52vw, 480px)",
+          height: "min(52vw, 480px)",
+          borderRadius: "58% 42% 50% 50% / 42% 58% 42% 58%",
+          background: "radial-gradient(circle, rgba(184,212,232,0.65), transparent 70%)",
+          animation: "munafa-glow-soft 9s ease-in-out infinite",
         }}
       />
       <svg
-        viewBox="0 0 640 420"
+        viewBox="0 0 720 520"
         style={{
           position: "absolute",
-          right: "clamp(4%, 8vw, 12%)",
-          top: "22%",
-          width: "min(52vw, 560px)",
-          opacity: 0.92,
-          filter: "drop-shadow(0 30px 40px rgba(12,31,26,0.18))",
+          right: "clamp(2%, 6vw, 10%)",
+          top: "18%",
+          width: "min(58vw, 620px)",
+          opacity: 0.95,
         }}
       >
-        <rect x="40" y="40" width="560" height="320" rx="28" fill="#0c1f1a" />
-        <rect x="64" y="72" width="200" height="18" rx="9" fill="#7bc4a8" />
-        <rect x="64" y="110" width="320" height="12" rx="6" fill="#2f6f5e" opacity="0.7" />
-        <rect x="64" y="140" width="280" height="12" rx="6" fill="#2f6f5e" opacity="0.45" />
-        <g>
-          <rect x="64" y="190" width="160" height="96" rx="16" fill="#1a4d3e" />
-          <text x="84" y="240" fill="#e8f5ef" fontFamily="Sora, sans-serif" fontSize="28" fontWeight="600">
-            12%
-          </text>
-          <text x="84" y="268" fill="#7bc4a8" fontFamily="Sora, sans-serif" fontSize="13">
-            MUNA8F2A
-          </text>
-        </g>
-        <g>
-          <rect x="244" y="190" width="160" height="96" rx="16" fill="#24352f" />
-          <text x="264" y="240" fill="#f3ebe0" fontFamily="Sora, sans-serif" fontSize="22" fontWeight="600">
-            WhatsApp
-          </text>
-          <text x="264" y="268" fill="#c6a15b" fontFamily="Sora, sans-serif" fontSize="13">
-            delivered 2s ago
-          </text>
-        </g>
-        <rect
-          x="64"
-          y="310"
-          width="480"
-          height="22"
-          rx="11"
-          fill="url(#grad)"
-          style={{ animation: "munafa-shimmer 3.5s linear infinite" }}
-        />
         <defs>
-          <linearGradient id="grad" x1="0" x2="1">
-            <stop offset="0%" stopColor="#e07a5f" />
-            <stop offset="50%" stopColor="#c6a15b" />
-            <stop offset="100%" stopColor="#7bc4a8" />
+          <linearGradient id="signal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#12a594" />
+            <stop offset="100%" stopColor="#b8d4e8" />
           </linearGradient>
         </defs>
+        <path
+          d="M60 360 C 160 120, 280 420, 380 200 S 560 80, 660 160"
+          fill="none"
+          stroke="url(#signal)"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeDasharray="420"
+          style={{ animation: "munafa-pulse-line 3.8s ease-in-out infinite alternate" }}
+        />
+        <circle cx="60" cy="360" r="10" fill="#0e7c6b" />
+        <circle cx="380" cy="200" r="14" fill="#12a594" />
+        <circle cx="660" cy="160" r="18" fill="#07131f" stroke="#12a594" strokeWidth="3" />
+        <text
+          x="40"
+          y="400"
+          fill="#0b2438"
+          fontFamily="Outfit, sans-serif"
+          fontSize="18"
+          fontWeight="600"
+          opacity="0.75"
+        >
+          cart
+        </text>
+        <text
+          x="340"
+          y="180"
+          fill="#07131f"
+          fontFamily="Syne, sans-serif"
+          fontSize="22"
+          fontWeight="700"
+        >
+          12%
+        </text>
+        <text
+          x="590"
+          y="140"
+          fill="#07131f"
+          fontFamily="Outfit, sans-serif"
+          fontSize="16"
+          fontWeight="600"
+        >
+          offer
+        </text>
       </svg>
     </div>
   );

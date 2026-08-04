@@ -2,7 +2,10 @@ export function CodeSample() {
   const sample = [
     'import { Munafa } from "@munafa/sdk";',
     "",
-    "const munafa = new Munafa({ apiKey: process.env.MUNAFA_API_KEY! });",
+    "const munafa = new Munafa({",
+    '  apiKey: process.env.MUNAFA_API_KEY ?? "demo",',
+    '  baseUrl: "http://localhost:8787",',
+    "});",
     "",
     "await munafa.trackCartEvent({",
     '  userId: "cust_42",',
@@ -20,11 +23,12 @@ export function CodeSample() {
           fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
           letterSpacing: "-0.03em",
           margin: "0 0 0.75rem",
+          fontWeight: 800,
         }}
       >
         Integrate in a lunch break.
       </h2>
-      <p style={{ maxWidth: "42ch", color: "var(--munafa-forest)", marginBottom: "1.5rem" }}>
+      <p style={{ maxWidth: "42ch", color: "var(--munafa-muted)", marginBottom: "1.5rem" }}>
         Pass userId, amount, and cart lines. Munafa handles the agent, skills, and delivery channels.
       </p>
       <pre
@@ -34,7 +38,7 @@ export function CodeSample() {
           overflow: "auto",
           background: "var(--munafa-ink)",
           color: "var(--munafa-foam)",
-          borderRadius: "18px",
+          borderRadius: "14px",
           fontSize: "0.9rem",
           lineHeight: 1.55,
         }}
