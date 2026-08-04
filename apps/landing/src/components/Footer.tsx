@@ -12,7 +12,12 @@ export function Footer() {
       }}
     >
       <span style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}>Munafa · zyuga.ai</span>
-      <a href="https://github.com/krnbwj/munafa">github.com/krnbwj/munafa</a>
+      <nav style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
+        <a href="https://github.com/krnbwj/munafa">GitHub</a>
+        <a href="https://github.com/krnbwj/munafa/tree/main/docs">Docs</a>
+        <a href="https://github.com/krnbwj/munafa/tree/main/docs/getting-started">Quickstart</a>
+        <a href="https://munafa.zyuga.ai">munafa.zyuga.ai</a>
+      </nav>
       <span>Apache-2.0</span>
     </footer>
   );

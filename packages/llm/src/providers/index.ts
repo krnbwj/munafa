@@ -7,3 +7,4 @@ export { createAzureOpenAIProvider } from "./azure.js";
 export { createOllamaProvider } from "./ollama.js";
 export { createOpenRouterProvider } from "./openrouter.js";
 export { createOpenAiCompatible } from "./http.js";
+export { createMockProvider } from "./mock.js";

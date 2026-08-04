@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "../styles/globals.css";
 import { Shell } from "../components/Shell";
+import { SettingsProvider } from "../lib/use-settings";
 
 export const metadata: Metadata = {
   title: "Munafa Dashboard",
@@ -11,7 +12,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <Shell>{children}</Shell>
+        <SettingsProvider>
+          <Shell>{children}</Shell>
+        </SettingsProvider>
       </body>
     </html>
   );

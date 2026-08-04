@@ -24,6 +24,12 @@ export function SiteNav() {
       </span>
       <nav style={{ display: "flex", gap: "1.25rem", alignItems: "center", fontSize: "0.92rem" }}>
         <a href="#how">How it works</a>
+        <a href="https://github.com/krnbwj/munafa/tree/main/docs" target="_blank" rel="noreferrer">
+          Docs
+        </a>
+        <a href="https://github.com/krnbwj/munafa/tree/main/docs/getting-started" target="_blank" rel="noreferrer">
+          Quickstart
+        </a>
         <a href="https://github.com/krnbwj/munafa" target="_blank" rel="noreferrer">
           GitHub
         </a>

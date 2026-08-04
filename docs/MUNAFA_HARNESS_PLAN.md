@@ -201,16 +201,18 @@ flowchart LR
 
 Checklist for the next coding sessions (in priority order):
 
-1. [ ] Agent **demo mode**: `POST /demo` (or equivalent) fires a sample cart → decision → mock notify  
-2. [ ] `createDiscountAgent` accepts optional LLM client; mock provider when no key  
-3. [ ] Pipeline returns structured `PipelineResult` (decision, notifications, traces, mode)  
-4. [ ] SDK: improve retry / error surface + README quickstart against local agent  
-5. [ ] Shopify webhook HMAC verify + CartEvent mapping tests  
-6. [ ] Custom OMS adapter: normalize arbitrary payloads → `CartEvent`  
-7. [ ] Builtin skills registration in agent pipeline (remorse / loyalty / AOV)  
-8. [ ] Dashboard settings persistence (localStorage → later server)  
-9. [ ] Harness tools exercised in default loop (margin estimate, coupon collision)  
-10. [ ] Update `ROADMAP.md` as tasks land; keep this plan as the north star  
+1. [x] Agent **demo mode**: `GET /v1/demo` fires a sample cart → decision → mock notify
+2. [x] `createDiscountAgent` accepts optional LLM client; mock provider when no key
+3. [x] Pipeline returns structured `PipelineResult` (decision, notifications, traces, mode)
+4. [x] SDK: improve retry / error surface + README quickstart against local agent
+5. [x] Shopify webhook HMAC verify + CartEvent mapping tests
+6. [x] Custom OMS adapter: normalize arbitrary payloads → `CartEvent`
+7. [x] Builtin skills registration in agent pipeline (remorse / loyalty / AOV)
+8. [ ] Dashboard settings persistence (localStorage → later server)
+9. [x] Harness tools exercised in default loop (margin estimate, coupon collision)
+10. [x] Update `ROADMAP.md` as tasks land; keep this plan as the north star
+
+**Still open:** server-persisted dashboard settings, `examples/shopify`, fraud veto in pipeline, npm preview publish.
 
 ---
 

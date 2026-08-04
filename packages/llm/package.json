@@ -18,7 +18,8 @@
     "clean": "rm -rf dist .next"
   },
   "dependencies": {
-    "@munafa/config": "workspace:*"
+    "@munafa/config": "workspace:*",
+    "@munafa/core": "workspace:*"
   },
   "devDependencies": {
     "tsup": "^8.5.0",

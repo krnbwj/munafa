@@ -86,6 +86,19 @@ export function Hero() {
             View on GitHub
           </a>
           <a
+            href="https://github.com/krnbwj/munafa/tree/main/docs/getting-started"
+            style={{
+              border: "1px solid var(--munafa-line)",
+              padding: "0.85rem 1.25rem",
+              borderRadius: "999px",
+              fontWeight: 500,
+              background: "rgba(255,255,255,0.45)",
+              backdropFilter: "blur(6px)",
+            }}
+          >
+            Quickstart
+          </a>
+          <a
             href="#how"
             style={{
               border: "1px solid var(--munafa-line)",

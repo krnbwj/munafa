@@ -20,6 +20,6 @@ export const defaultConfig = (): MunafaConfig => ({
     { id: "repeat", name: "Repeat", minOrders: 2, boostPercent: 2 },
     { id: "vip", name: "VIP", minOrders: 10, boostPercent: 5 },
   ],
-  skills: ["remorse-guard", "discount-optimizer", "aov-booster"],
+  skills: ["remorse-guard", "discount-optimizer", "loyalty-tier", "aov-booster"],
   dryRun: false,
 });

@@ -60,6 +60,8 @@ pnpm dev:dashboard # http://localhost:3001
 
 See **[docs/MUNAFA_HARNESS_PLAN.md](./docs/MUNAFA_HARNESS_PLAN.md)** for vision, architecture, package maturity, roadmap, OSS strategy, and the immediate engineering checklist.
 
+Short living checklist: **[ROADMAP.md](./ROADMAP.md)**.
+
 ## GitHub
 
 ⭐ **https://github.com/krnbwj/munafa**

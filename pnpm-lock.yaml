@@ -256,6 +256,9 @@ importers:
       '@munafa/config':
         specifier: workspace:*
         version: link:../config
+      '@munafa/core':
+        specifier: workspace:*
+        version: link:../core
     devDependencies:
       '@types/node':
         specifier: ^22.15.29

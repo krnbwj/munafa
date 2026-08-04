@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { shopifyAdapter } from "./webhook.js";
+import { createHmac } from "node:crypto";
+import {
+  shopifyAdapter,
+  normalizeShopifyPayload,
+  verifyShopifyWebhookHmac,
+  shopifyCheckoutWebhookExample,
+} from "./webhook.js";
 
 describe("shopifyAdapter", () => {
   it("normalizes checkout", () => {
@@ -12,5 +18,22 @@ describe("shopifyAdapter", () => {
     });
     expect(evt.source).toBe("shopify");
     expect(evt.cart.userId).toBe("99");
+    expect(evt.cart.amount).toBe(999);
+  });
+
+  it("marks abandoned checkouts", () => {
+    const { event, meta } = normalizeShopifyPayload(shopifyCheckoutWebhookExample);
+    expect(event.type).toBe("checkout_abandoned");
+    expect(meta.abandoned).toBe(true);
+    expect(event.cart.orderCount).toBe(3);
+    expect(event.cart.items).toHaveLength(2);
+  });
+
+  it("verifies webhook HMAC", () => {
+    const body = JSON.stringify(shopifyCheckoutWebhookExample);
+    const secret = "shpss_test_secret";
+    const hmac = createHmac("sha256", secret).update(body).digest("base64");
+    expect(verifyShopifyWebhookHmac(body, hmac, secret)).toBe(true);
+    expect(verifyShopifyWebhookHmac(body, "bad", secret)).toBe(false);
   });
 });
